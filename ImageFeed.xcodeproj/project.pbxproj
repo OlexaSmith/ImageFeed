@@ -41,6 +41,10 @@
 		9607EA3A30ADDD3E00C1EFBA /* SwiftKeychainWrapper in Frameworks */ = {isa = PBXBuildFile; productRef = 9607EA3930ADDD3E00C1EFBA /* SwiftKeychainWrapper */; };
 		9607EA3C30AF1EC000C1EFBA /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607EA3B30AF1EC000C1EFBA /* TabBarController.swift */; };
 		9607EA3D30AF1EC000C1EFBA /* TabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607EA3B30AF1EC000C1EFBA /* TabBarController.swift */; };
+		9607EA3F30BC2B4A00C1EFBA /* ImagesListService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607EA3E30BC2B4A00C1EFBA /* ImagesListService.swift */; };
+		9607EA4030BC2B4A00C1EFBA /* ImagesListService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607EA3E30BC2B4A00C1EFBA /* ImagesListService.swift */; };
+		9607EA4230BC2B5F00C1EFBA /* Photo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607EA4130BC2B5F00C1EFBA /* Photo.swift */; };
+		9607EA4330BC2B5F00C1EFBA /* Photo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9607EA4130BC2B5F00C1EFBA /* Photo.swift */; };
 		969521C430739973001E21DA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 969521C230739973001E21DA /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -78,6 +82,8 @@
 		9607EA2630A893CD00C1EFBA /* ProfileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileService.swift; sourceTree = "<group>"; };
 		9607EA3230A9C4D300C1EFBA /* ProfileImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileImageService.swift; sourceTree = "<group>"; };
 		9607EA3B30AF1EC000C1EFBA /* TabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarController.swift; sourceTree = "<group>"; };
+		9607EA3E30BC2B4A00C1EFBA /* ImagesListService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagesListService.swift; sourceTree = "<group>"; };
+		9607EA4130BC2B5F00C1EFBA /* Photo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Photo.swift; sourceTree = "<group>"; };
 		9634C010306FDAC70071A404 /* ImageFeed.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImageFeed.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9634C026306FDAC80071A404 /* ImageFeedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ImageFeedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9634C030306FDAC80071A404 /* ImageFeedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ImageFeedUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -264,6 +270,8 @@
 			children = (
 				9634C09C30737CF20071A404 /* ImagesListCell.swift */,
 				9634C0A330737CF20071A404 /* ImagesListViewController.swift */,
+				9607EA3E30BC2B4A00C1EFBA /* ImagesListService.swift */,
+				9607EA4130BC2B5F00C1EFBA /* Photo.swift */,
 			);
 			path = ImageList;
 			sourceTree = "<group>";
@@ -432,7 +440,9 @@
 				9607E9A130740D2500C1EFBA /* ImagesListCell.swift in Sources */,
 				9607EA3430A9C4D300C1EFBA /* ProfileImageService.swift in Sources */,
 				9607E9EE30972C0400C1EFBA /* URLSession+data.swift in Sources */,
+				9607EA4230BC2B5F00C1EFBA /* Photo.swift in Sources */,
 				9607E9E63090728400C1EFBA /* WebViewViewController.swift in Sources */,
+				9607EA3F30BC2B4A00C1EFBA /* ImagesListService.swift in Sources */,
 				9607E9EC3097241D00C1EFBA /* OAuth2Service.swift in Sources */,
 				9607E9A7307411FF00C1EFBA /* SceneDelegate.swift in Sources */,
 				9607EA2530A593DB00C1EFBA /* UIBlockingProgressHUD.swift in Sources */,
@@ -444,6 +454,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9607EA4330BC2B5F00C1EFBA /* Photo.swift in Sources */,
 				9607EA3330A9C4D300C1EFBA /* ProfileImageService.swift in Sources */,
 				9607E9B63087DE3B00C1EFBA /* Constants.swift in Sources */,
 				9607E9E130906F3800C1EFBA /* AuthViewController.swift in Sources */,
@@ -455,6 +466,7 @@
 				9607EA3D30AF1EC000C1EFBA /* TabBarController.swift in Sources */,
 				9607EA2430A593DB00C1EFBA /* UIBlockingProgressHUD.swift in Sources */,
 				9607EA2830A893CD00C1EFBA /* ProfileService.swift in Sources */,
+				9607EA4030BC2B4A00C1EFBA /* ImagesListService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
