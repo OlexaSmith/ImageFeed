@@ -1,5 +1,5 @@
 import Foundation
-
+import CoreGraphics
 final class ImagesListService {
     static let shared = ImagesListService()
     private init() {}
@@ -8,7 +8,7 @@ final class ImagesListService {
     private(set) var photos: [Photo] = []
     
     private var lastLoadedPage: Int?
-    private let urlSession: URLSession.shared
+    private let urlSession: URLSession = URLSession.shared
     private var task: URLSessionTask?
     private let dateFormatter = ISO8601DateFormatter()
     
@@ -55,6 +55,43 @@ final class ImagesListService {
             self.task = nil
         }
         task?.resume()
+    }
+    func changeLike(photoId: String, isLike: Bool, _ completion: @escaping (Result<Void, Error>) -> Void) {
+        guard let token = OAuth2TokenStorage().token else {
+            completion( .failure(NetworkError.invalidRequest))
+            return
+        }
+        guard let url = URL(string: "https://api.unsplash.com/photos/\(photoId)/like") else {
+            completion( .failure(NetworkError.invalidRequest))
+            return
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = isLike ? "POST" : "DELETE"
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        let task = urlSession.data(for: request) { [weak self] result in
+        guard let self = self else { return }
+            switch result {
+                case .success:
+                if let index = self.photos.firstIndex(where: { $0.id == photoId }) {
+                    let photo = self.photos[index]
+                    print("debug: \(photo.isLiked)")
+                    let newPhoto = Photo(id: photo.id,
+                                         size: photo.size,
+                                         createdAt: photo.createdAt,
+                                         welcomeDescription: photo.welcomeDescription,
+                                         thumbImageURL: photo.thumbImageURL,
+                                         largeImageURL: photo.largeImageURL,
+                                         isLiked: !photo.isLiked)
+                    print("debug: \(newPhoto.isLiked)")
+                    self.photos[index] = newPhoto
+                }
+                completion( .success(()))
+                case .failure(let error):
+                print("[ImagesListService] Ошибка изменения лайка: \(error)")
+                completion( .failure(error))
+            }
+        }
+        task.resume()
     }
     
 }
