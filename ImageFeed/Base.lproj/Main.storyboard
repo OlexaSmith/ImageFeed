@@ -159,7 +159,9 @@
                                                         <constraint firstAttribute="height" constant="44" id="poS-Qt-Fot"/>
                                                     </constraints>
                                                     <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                                    <state key="normal" image="like_button_off"/>
+                                                    <connections>
+                                                        <action selector="likeButtonClicked" destination="Geu-so-hPy" eventType="touchUpInside" id="zRC-SR-xnf"/>
+                                                    </connections>
                                                 </button>
                                             </subviews>
                                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -207,7 +209,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1897" y="-454"/>
+            <point key="canvasLocation" x="-1898.4732824427481" y="-454.22535211267609"/>
         </scene>
         <!--Single Image View Controller-->
         <scene sceneID="ANl-2q-Vsz">
@@ -238,7 +240,7 @@
                                     <constraint firstAttribute="width" constant="48" id="LV1-lo-VPR"/>
                                 </constraints>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" image="nav_back_button"/>
+                                <state key="normal" image="nav_back_button_white"/>
                                 <connections>
                                     <action selector="didTapBackButton" destination="Ds3-u4-o5X" eventType="touchUpInside" id="1hz-pm-Zqh"/>
                                 </connections>
@@ -303,8 +305,7 @@
     <resources>
         <image name="0" width="1600" height="1059"/>
         <image name="auth_screen_logo" width="30" height="30"/>
-        <image name="like_button_off" width="88" height="88"/>
-        <image name="nav_back_button" width="130" height="42"/>
+        <image name="nav_back_button_white" width="24" height="24"/>
         <image name="sharing" width="50" height="50"/>
         <image name="tab_editorial_active" width="30" height="30"/>
         <systemColor name="systemBackgroundColor">
