@@ -1,10 +1,17 @@
+//  ImageListService.swift
+//  ImageFeed
+//
+//  Created by Olya on 02.10.2026.
+//
+
+
 import Foundation
 import CoreGraphics
 final class ImagesListService {
     static let shared = ImagesListService()
     private init() {}
     
-    static let didChangeNotification = Notification.Name(rawValue: "ImagesListServiceDidChange")
+    static let didChangeNotification = Notification.Name("ImagesListServiceDidChange")
     private(set) var photos: [Photo] = []
     
     private var lastLoadedPage: Int?
@@ -13,7 +20,7 @@ final class ImagesListService {
     private let dateFormatter = ISO8601DateFormatter()
     
     func fetchPhotosNextPage() {
-        if task != nil {
+        guard task == nil else {
             return
         }
         let nextPage = (lastLoadedPage ?? 0) + 1
@@ -22,10 +29,10 @@ final class ImagesListService {
             return
         }
         var request = URLRequest(url: url)
-        request.httpMethod = "GET"
+        request.httpMethod = HTTPMethod.get.rawValue
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        task = urlSession.data(for: request) { [weak self] (result: Result<Data, Error>) in
-        guard let self = self else { return }
+        let task = urlSession.data(for: request) { [weak self] (result: Result<Data, Error>) in
+            guard let self else { return }
             switch result {
             case .success(let data):
                 do {
@@ -54,7 +61,8 @@ final class ImagesListService {
             }
             self.task = nil
         }
-        task?.resume()
+        self.task = task
+        task.resume()
     }
     func changeLike(photoId: String, isLike: Bool, _ completion: @escaping (Result<Void, Error>) -> Void) {
         guard let token = OAuth2TokenStorage().token else {
@@ -66,12 +74,12 @@ final class ImagesListService {
             return
         }
         var request = URLRequest(url: url)
-        request.httpMethod = isLike ? "POST" : "DELETE"
+        request.httpMethod = isLike ? HTTPMethod.post.rawValue : HTTPMethod.delete.rawValue
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         let task = urlSession.data(for: request) { [weak self] result in
-        guard let self = self else { return }
+            guard let self = self else { return }
             switch result {
-                case .success:
+            case .success:
                 if let index = self.photos.firstIndex(where: { $0.id == photoId }) {
                     let photo = self.photos[index]
                     print("debug: \(photo.isLiked)")
@@ -86,7 +94,7 @@ final class ImagesListService {
                     self.photos[index] = newPhoto
                 }
                 completion( .success(()))
-                case .failure(let error):
+            case .failure(let error):
                 print("[ImagesListService] Ошибка изменения лайка: \(error)")
                 completion( .failure(error))
             }

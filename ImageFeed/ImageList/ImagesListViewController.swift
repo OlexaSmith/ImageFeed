@@ -1,3 +1,7 @@
+//  ImageListViewController.swift
+//  ImageFeed
+//
+//  Created by Olya on 02.10.2026.
 import UIKit
 import Kingfisher
 final class ImagesListViewController: UIViewController {
@@ -26,7 +30,7 @@ final class ImagesListViewController: UIViewController {
         if oldCount != newCount {
             tableView.performBatchUpdates {
                 let indexPaths = (oldCount..<newCount).map { i in IndexPath(row: i, section: 0)}
-            tableView.insertRows(at: indexPaths, with: .automatic)
+                tableView.insertRows(at: indexPaths, with: .automatic)
             } completion: { _ in }
         }
     }
@@ -68,7 +72,7 @@ final class ImagesListViewController: UIViewController {
 extension ImagesListViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-       return photos.count
+        photos.count
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: ImagesListCell.reuseIdentifier, for: indexPath)
@@ -106,12 +110,13 @@ extension ImagesListViewController: ImagesListCellDelegate {
         let photo = photos[indexPath.row]
         UIBlockingProgressHUD.show()
         ImagesListService.shared.changeLike(photoId: photo.id, isLike: !photo.isLiked) { [weak self] result in
+            UIBlockingProgressHUD.dismiss()
             guard let self else { return }
             switch result {
-                case .success:
+            case .success:
                 self.photos = ImagesListService.shared.photos
                 cell.setIsLiked(self.photos[indexPath.row].isLiked)
-                UIBlockingProgressHUD.dismiss()
+                
             case .failure(let error):
                 UIBlockingProgressHUD.dismiss()
                 print("Ошибка лайка: \(error)")

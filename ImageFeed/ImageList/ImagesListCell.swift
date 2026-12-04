@@ -1,9 +1,3 @@
-//
-//  ImagesListCell.swift
-//  ImageFeed
-//
-//  Created by Olya on 05.10.2026.
-//
 
 import UIKit
 import Kingfisher
