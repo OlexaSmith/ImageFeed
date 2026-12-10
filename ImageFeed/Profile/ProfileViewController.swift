@@ -127,6 +127,23 @@ final class ProfileViewController: UIViewController {
         logoutButton = button
     }
     @objc private func didTapLogoutButton() {
+        let alert = UIAlertController(title: "Пока, пока", message: "Вы уверены, что хотите выйти?", preferredStyle: .alert)
+        let yesAction = UIAlertAction(title: "Да", style: .destructive) { [weak self] _ in
+            ProfileLogoutService.shared.logout()
+            self?.switchToAuthViewController()
+        }
+        let noAction = UIAlertAction(title: "Нет", style: .cancel)
+        alert.addAction(yesAction)
+        alert.addAction(noAction)
+        present(alert, animated: true)
+    }
+  private func switchToAuthViewController() {
+      guard let window = UIApplication.shared.connectedScenes
+        .compactMap({ $0 as? UIWindowScene })
+        .flatMap({ $0.windows })
+        .first(where: { $0.isKeyWindow }) else { return }
+      let splashViewController = SplashViewController()
+      window.rootViewController = splashViewController
     }
 }
 

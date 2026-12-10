@@ -1,9 +1,3 @@
-//
-//  Constants.swift
-//  ImageFeed
-//
-//  Created by Olya on 20.10.2026.
-//
 
 import UIKit
 
@@ -18,5 +12,10 @@ enum Constants {
     static let accessScope = "public+read_user+write_likes"
     
     static let defaultBaseURLString = "https://api.unsplash.com"
-    
+    }
+
+enum HTTPMethod: String {
+    case get = "GET"
+    case post = "POST"
+    case delete = "DELETE"
 }
