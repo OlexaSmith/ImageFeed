@@ -1,13 +1,19 @@
 import UIKit
 import Kingfisher
-final class ProfileViewController: UIViewController {
+final class ProfileViewController: UIViewController, ProfileViewControllerProtocol {
     
     private var avatarImageView: UIImageView?
     private var nameLabel: UILabel?
     private var nicknameLabel: UILabel?
     private var descriptionLabel: UILabel?
     private var logoutButton: UIButton?
+    var presenter: ProfilePresenterProtocol?
     private var profileImageServiceObserver: NSObjectProtocol?
+    
+    func configure(_ presenter: ProfilePresenterProtocol) {
+        self.presenter = presenter
+        self.presenter?.view = self
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -15,10 +21,8 @@ final class ProfileViewController: UIViewController {
         setupAvatar()
         setupLabels()
         setupLogoutButton()       
+        presenter?.viewDidLoad()
         
-        if let profile = ProfileService.shared.profile {
-            updateProfileDetails(profile: profile)
-        }
         profileImageServiceObserver = NotificationCenter.default.addObserver(forName: ProfileImageService.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
             guard let self else { return }
             self.updateAvatar()
@@ -32,7 +36,7 @@ final class ProfileViewController: UIViewController {
         let placeholderImage = UIImage(systemName: "person.circle.fill")?.withTintColor(.lightGray, renderingMode: .alwaysOriginal)
         avatarImageView?.kf.setImage(with: url, placeholder: placeholderImage, options: [ .transition(.fade(1)), .cacheOriginalImage])
     }
-    private func updateProfileDetails(profile: Profile) {
+   func updateProfileDetails(profile: Profile) {
         if profile.name.isEmpty {
             nameLabel?.text = "Имя не указано"
         } else {
@@ -124,12 +128,13 @@ final class ProfileViewController: UIViewController {
             button.widthAnchor.constraint(equalToConstant: 44),
             button.heightAnchor.constraint(equalToConstant: 44)
         ])
+        button.accessibilityIdentifier = "logout button"
         logoutButton = button
     }
     @objc private func didTapLogoutButton() {
-        let alert = UIAlertController(title: "Пока, пока", message: "Вы уверены, что хотите выйти?", preferredStyle: .alert)
+        let alert = UIAlertController(title: "Пока, Пока", message: "Уверены, что хотите выйти?", preferredStyle: .alert)
         let yesAction = UIAlertAction(title: "Да", style: .destructive) { [weak self] _ in
-            ProfileLogoutService.shared.logout()
+            self?.presenter?.logout()
             self?.switchToAuthViewController()
         }
         let noAction = UIAlertAction(title: "Нет", style: .cancel)

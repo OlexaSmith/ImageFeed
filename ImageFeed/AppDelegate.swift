@@ -7,6 +7,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        if CommandLine.arguments.contains("-resetAuth") {
+            ProfileLogoutService.shared.logout()
+        }
         ProgressHUD.animationType = .systemActivityIndicator
         ProgressHUD.colorHUD = .white
         ProgressHUD.colorAnimation = .black
