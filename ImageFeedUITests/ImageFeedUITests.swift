@@ -40,7 +40,7 @@ class ImageFeedUITests: XCTestCase {
               
               passwordTextField.tap()
        
-              passwordTextField.typeText("gameofthethrones0906")
+              passwordTextField.typeText("")
               webView.swipeUp()
               
               webView.buttons["Login"].tap()
