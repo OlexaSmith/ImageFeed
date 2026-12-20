@@ -23,8 +23,8 @@ final class WebViewPresenter: WebViewPresenterProtocol {
     
     
     func viewDidLoad() {
-        guard let request = authHelper.authRequest() else
-        { print("Auth request is nil")
+        guard let request = authHelper.authRequest() else {
+            print("Auth request is nil")
             return }
         print("Loading URL: \(request.url?.absoluteString ?? "nil")")
         didUpdateProgressValue(newValue: 0)
